@@ -22,7 +22,7 @@ app.post('/notes', async (req,res)=>{
     })
 })
 
-app.get('/notes', async(req,res)=>{
+app.get('https://backend-project-z9ks.onrender.com/notes', async(req,res)=>{
     const note = await noteModel.find()
     res.status(200).json({
         message:"fetched all the notes",
@@ -30,7 +30,7 @@ app.get('/notes', async(req,res)=>{
     })
 })
 
-app.delete('/notes/:id', async(req,res)=>{
+app.delete('https://backend-project-z9ks.onrender.com/notes/:id', async(req,res)=>{
     const id = req.params.id
     
     
@@ -43,7 +43,7 @@ app.delete('/notes/:id', async(req,res)=>{
     })
 })
 
-app.patch('/notes/:id', async (req,res)=>{
+app.patch('https://backend-project-z9ks.onrender.com/notes/:id', async (req,res)=>{
     const id = req.params.id
     const {name,roll,details} = req.body
     const note = await noteModel.findByIdAndUpdate(id,{name,roll,details})
